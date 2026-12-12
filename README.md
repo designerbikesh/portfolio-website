@@ -1,7 +1,7 @@
 # 🎓 Plus 2 Guru
 
 \<p align="center">
-&#x20; \<img src="./chemistry/logo.png" alt="Plus 2 Guru Logo" width="150">
+&#x20; \<img src="logo.png" alt="Plus 2 Guru Logo" width="150">
 \</p>
 
 \<h3 align="center">Learn Smart. Grow Better.\</h3>
