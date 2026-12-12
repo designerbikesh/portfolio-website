@@ -1,6 +1,7 @@
 # 🎓 Plus 2 Guru
-
-![Plus 2 Guru Logo](./logo.png.png)
+<p align="center">
+  <img src="./logo.png.png" alt="Plus 2 Guru Logo" width="80">
+</p>
 
 <h3 align="center">Learn Smart. Grow Better.</h3>
 
