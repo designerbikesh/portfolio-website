@@ -1,82 +1,62 @@
 # 🎓 Plus 2 Guru
 
-\<p align="center">
-&#x20; \<img src="logo.png" alt="Plus 2 Guru Logo" width="150">
-\</p>
+![Plus 2 Guru Logo](./logo.png.png)
 
-\<h3 align="center">Learn Smart. Grow Better.\</h3>
+<h3 align="center">Learn Smart. Grow Better.</h3>
 
-\<p align="center">
-&#x20; A Learning Platform for Class 11 & 12 Students.
-\</p>
+<p align="center">
+  Educational Platform for Grade 11 & 12 Students
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://bikeshyadav11.com.np](https://bikeshyadav11.com.np)">Visit Website\</a>
-\</p>
+<p align="center">
+  <a href="https://bikeshyadav11.com.np">🌐 Visit Official Website</a>
+</p>
 
 ---
 
 ## 📖 About Plus 2 Guru
 
-**Plus 2 Guru** is an educational platform designed to help Class 11 and 12 students access useful study materials and learning resources in one place.
+**Plus 2 Guru** is an online educational platform dedicated to Grade 11 and 12 students. It provides study materials, subject-wise notes, practical resources, and educational content to support students in their academic journey.
 
-Our goal is to make quality education more accessible, simple, and student-friendly.
+Our vision is to make learning easier, smarter, and accessible to everyone.
 
-## ✨ Features
+## ✨ Key Features
 
-- 📚 Class 11 & 12 Study Materials
+- 📚 Grade 11 & 12 Study Materials
 - 📝 Subject-wise Notes
-- 🔬 Practical and Lab Resources
-- 🎯 Student-friendly Learning Platform
-- 📱 Responsive Design
-- 💻 Easy-to-use Interface
-- 🌐 Accessible Online
+- 🔬 Physics, Chemistry and Biology Practical Resources
+- 📖 Educational Resources and Learning Materials
+- 📱 Mobile-Friendly Responsive Design
+- 🎯 Easy-to-use User Interface
+- 🌐 Free Online Learning Resources
 
 ## 🛠️ Technologies Used
 
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
+<p>
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/GitHub_Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white" alt="GitHub Pages">
+</p>
 
 ## 🌐 Live Website
 
-Visit Plus 2 Guru:
-
 [**https://bikeshyadav11.com.np**](https://bikeshyadav11.com.np)
-
-## 📂 Project Structure
-
-```text
-Plus-2-Guru/
-│
-├── index.html
-├── style.css
-├── script.js
-├── logo.png
-├── assets/
-│   ├── images/
-│   └── icons/
-│
-└── README.md
-```
-
-*Note: Update the file structure according to your actual repository.*
 
 ## 🎯 Our Mission
 
-To provide accessible, useful, and quality educational resources that help students learn effectively and achieve academic success.
+To empower students with quality educational resources, promote independent learning, and make academic success achievable for everyone.
 
-## 👨‍💻 Developer
+## 👨‍💻 Founder & Developer
 
 **Bikesh Kumar Yadav**
 
-Founder & Developer of Plus 2 Guru.
-
-## 📬 Contact
-
-Website: [https://bikeshyadav11.com.np](https://bikeshyadav11.com.np)
+Founder and Developer of Plus 2 Guru.
 
 ---
 
-\<p align="center">   \<b>Plus 2 Guru\</b>   \<br>   Learn Smart. Grow Better.   \<br>\<br>   Made with ❤️ for Students. \</p>
+<p align="center">
+  <strong>PLUS 2 GURU</strong><br>
+  Learn Smart. Grow Better.<br><br>
+  Made with ❤️ for Students.
+</p>
