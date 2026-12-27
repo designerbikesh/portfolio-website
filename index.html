@@ -21,7 +21,31 @@
 <link rel="manifest" href="service-worker.js">
 <meta name="theme-color" content="#0d6efd">
 
-<link rel="stylesheet" href="safe-area.css">
+
+<!-- Mobile status-bar safe area and notice-banner behavior -->
+<style id="mobile-safe-area-fix">
+@media screen and (max-width: 768px) {
+  .navbar {
+    top: 0 !important;
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    box-sizing: border-box !important;
+    z-index: 10000 !important;
+  }
+  .navbar .nav-container {
+    box-sizing: border-box !important;
+    min-height: 64px;
+  }
+  .progress-bar { top: env(safe-area-inset-top, 0px) !important; }
+  .mobile-nav {
+    padding-top: env(safe-area-inset-top, 0px) !important;
+    box-sizing: border-box !important;
+  }
+  .bottom-banner, .notice-banner, .notice-marquee {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+</style>
 </head>
 
 
@@ -738,6 +762,5 @@ scrollIndicator.addEventListener("click", () => {
 
 
     </script>
-<script src="safe-area.js" defer></script>
 </body>
 </html>
