@@ -1,0 +1,46 @@
+/* Plus 2 Guru: device safe-area protection
+   Keeps fixed navigation clear of Android/iOS system bars without changing the visual theme. */
+:root {
+  --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100%;
+  padding-bottom: max(0px, var(--app-safe-bottom));
+}
+/* Fixed top navigation and progress indicators */
+.navbar,
+header.site-header,
+.site-header,
+.top-navbar,
+.main-navbar {
+  top: var(--app-safe-top) !important;
+}
+.progress-bar {
+  top: var(--app-safe-top) !important;
+}
+/* Fixed bottom navigation / action bars */
+.bottom-nav,
+.bottom-navigation,
+.bottom-navbar,
+.mobile-bottom-nav,
+nav[aria-label="Bottom navigation"] {
+  bottom: var(--app-safe-bottom) !important;
+  padding-bottom: max(0px, var(--app-safe-bottom));
+}
+/* Keep page content scrollable above fixed bottom controls */
+@supports (padding: max(0px)) {
+  body {
+    padding-bottom: max(var(--app-safe-bottom), 0px);
+  }
+}
+/* Prevent mobile menu overlays from starting underneath the status bar */
+.mobile-nav,
+.mobile-menu-overlay {
+  top: var(--app-safe-top);
+  height: calc(100% - var(--app-safe-top));
+}
