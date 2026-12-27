@@ -32,7 +32,7 @@ body {
   right: 0;
   z-index: 2147483000;
   pointer-events: none;
-  background: var(--bg, #ffffff);
+  background: var(--bg, #e30606);
 }
 
 #app-safe-area-top {
