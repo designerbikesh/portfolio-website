@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Plus 2 Guru - Contact</title>
 <link rel="icon" type="image/png" href="favicon.png.png">
 <link rel="apple-touch-icon" href="favicon.png.png">
@@ -1170,6 +1170,39 @@ footer { background: var(--secondary); color: white; padding: 50px 20px 20px; }
   .messages-table-wrap{overflow-x:auto;}
 }
 </style>
+
+
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<!-- Mobile navbar safe-area, status-bar contrast, and footer cleanup -->
+<style id="mobile-safe-area-fix">
+@media (max-width: 768px) {
+  .navbar { top:0 !important; padding-top:env(safe-area-inset-top,0px) !important; min-height:calc(64px + env(safe-area-inset-top,0px)) !important; height:auto !important; box-sizing:border-box !important; z-index:10000 !important; background:#fff !important; }
+  .navbar .nav-container { height:64px !important; min-height:64px !important; padding-top:0 !important; padding-bottom:0 !important; box-sizing:border-box !important; }
+  .navbar .logo, .navbar .mobile-menu-btn, .navbar .mobile-menu-btn i { color:#172033 !important; }
+  .progress-bar { top:env(safe-area-inset-top,0px) !important; }
+  .bottom-banner, .notice-banner, .notice-marquee, .notice-bar, .notice-slider, .notice-container { display:none !important; visibility:hidden !important; }
+  footer { padding:30px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important; }
+  .footer-content { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; margin-bottom:24px !important; }
+  .footer-brand { align-items:center !important; text-align:left !important; max-width:100% !important; }
+  .footer-brand img { flex:0 0 46px; width:46px !important; height:46px !important; }
+  .footer-links { min-width:0 !important; }
+  .footer-links h4 { margin-bottom:8px !important; }
+  .footer-links ul { margin:0 !important; padding:0 !important; }
+  .footer-bottom { padding-top:16px !important; font-size:12px !important; line-height:1.7 !important; overflow-wrap:anywhere !important; }
+}
+</style>
+<script id="mobile-footer-cleanup">
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    document.querySelectorAll('footer .footer-links').forEach(function (section) {
+      var heading = section.querySelector('h4');
+      var label = heading ? heading.textContent.trim().toLowerCase() : '';
+      if (label === 'quick links' || label === 'resources') section.style.setProperty('display','none','important');
+    });
+  }
+});
+</script>
 </head>
 <body>
 <div class="progress-bar" id="progressBar"></div>

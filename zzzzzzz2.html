@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Plus 2 Guru - C Compiler</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   OPEN BUTTON
+========================= */
+
+.open-btn {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+
+    z-index: 1000;
+
+    padding: 13px 22px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #2563eb;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+
+    transition: 0.3s;
+}
+
+.open-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+
+/* =========================
+   OVERLAY
+========================= */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0,0,0,0.55);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: 0.3s;
+
+    z-index: 1998;
+
+    pointer-events: none;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   CENTER PANEL
+========================= */
+
+.compiler-panel {
+
+    position: fixed;
+
+    top: 50%;
+    left: 50%;
+
+    width: 90%;
+    max-width: 1200px;
+
+    height: 90vh;
+    max-height: 900px;
+
+    background: white;
+
+    z-index: 1999;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 25px 70px rgba(0,0,0,0.35);
+
+    /* CLOSED */
+    opacity: 0;
+    visibility: hidden;
+
+    transform:
+        translate(-50%, -50%)
+        scale(0.92);
+
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+}
+
+
+/* OPEN */
+
+.compiler-panel.active {
+
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.panel-header {
+
+    height: 60px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 20px;
+
+    background: #0051ff;
+
+    color: white;
+}
+
+.panel-title {
+
+    min-width: 0;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+.panel-title span {
+    color: #ff7200;
+}
+
+
+/* =========================
+   CLOSE BUTTON
+========================= */
+
+.close-btn {
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #ff0505;
+
+    color: white;
+
+    font-size: 23px;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+
+    background: #dc2626;
+
+    transform: rotate(90deg);
+}
+
+
+/* =========================
+   VIEWER
+========================= */
+
+.viewer {
+
+    position: relative;
+
+    width: 100%;
+
+    height: calc(100% - 60px);
+
+    overflow: hidden;
+
+    background: white;
+}
+
+
+/* ==================================================
+   SAME CROP ON ALL DEVICES
+================================================== */
+
+.viewer iframe {
+
+    position: absolute;
+
+    top: -180px;
+
+    left: -60px;
+
+    width: calc(100% + 80px);
+
+    height: calc(100% + 160px);
+
+    border: none;
+
+    display: block;
+}
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 768px) {
+
+    .compiler-panel {
+
+        width: 94%;
+
+        height: 90vh;
+
+    }
+
+    .panel-header {
+
+        height: 58px;
+
+        padding: 0 14px;
+    }
+
+    .panel-title {
+
+        font-size: 16px;
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .open-btn {
+
+        top: 12px;
+
+        right: 12px;
+
+        padding: 11px 14px;
+
+        font-size: 14px;
+    }
+
+    .compiler-panel {
+
+        width: 96%;
+
+        height: 90vh;
+
+        border-radius: 10px;
+    }
+
+    .panel-header {
+
+        height: 56px;
+
+        padding: 0 10px;
+    }
+
+    .panel-title {
+
+        font-size: 14px;
+    }
+
+    .close-btn {
+
+        width: 35px;
+
+        height: 35px;
+
+        font-size: 21px;
+    }
+
+}
+
+</style>
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<!-- Mobile navbar safe-area, status-bar contrast, and footer cleanup -->
+<style id="mobile-safe-area-fix">
+@media (max-width: 768px) {
+  .navbar { top:0 !important; padding-top:env(safe-area-inset-top,0px) !important; min-height:calc(64px + env(safe-area-inset-top,0px)) !important; height:auto !important; box-sizing:border-box !important; z-index:10000 !important; background:#fff !important; }
+  .navbar .nav-container { height:64px !important; min-height:64px !important; padding-top:0 !important; padding-bottom:0 !important; box-sizing:border-box !important; }
+  .navbar .logo, .navbar .mobile-menu-btn, .navbar .mobile-menu-btn i { color:#172033 !important; }
+  .progress-bar { top:env(safe-area-inset-top,0px) !important; }
+  .bottom-banner, .notice-banner, .notice-marquee, .notice-bar, .notice-slider, .notice-container { display:none !important; visibility:hidden !important; }
+  footer { padding:30px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important; }
+  .footer-content { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; margin-bottom:24px !important; }
+  .footer-brand { align-items:center !important; text-align:left !important; max-width:100% !important; }
+  .footer-brand img { flex:0 0 46px; width:46px !important; height:46px !important; }
+  .footer-links { min-width:0 !important; }
+  .footer-links h4 { margin-bottom:8px !important; }
+  .footer-links ul { margin:0 !important; padding:0 !important; }
+  .footer-bottom { padding-top:16px !important; font-size:12px !important; line-height:1.7 !important; overflow-wrap:anywhere !important; }
+}
+</style>
+<script id="mobile-footer-cleanup">
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    document.querySelectorAll('footer .footer-links').forEach(function (section) {
+      var heading = section.querySelector('h4');
+      var label = heading ? heading.textContent.trim().toLowerCase() : '';
+      if (label === 'quick links' || label === 'resources') section.style.setProperty('display','none','important');
+    });
+  }
+});
+</script>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     OPEN BUTTON
+========================= -->
+
+<button
+    class="open-btn"
+    onclick="openCompiler()">
+
+    💻 Open C Compiler
+
+</button>
+
+
+<!-- =========================
+     OVERLAY
+========================= -->
+
+<div
+    class="overlay"
+    id="overlay">
+</div>
+
+
+<!-- =========================
+     CENTER COMPILER PANEL
+========================= -->
+
+<div
+    class="compiler-panel"
+    id="compilerPanel">
+
+
+    <!-- HEADER -->
+
+    <div class="panel-header">
+
+        <div class="panel-title">
+
+            <span>Plus 2 Guru</span>
+            C Programming Online Compiler
+
+        </div>
+
+
+        <!-- CLOSE -->
+
+        <button
+            class="close-btn"
+            onclick="closeCompiler()"
+            aria-label="Close">
+
+            ×
+
+        </button>
+
+    </div>
+
+
+    <!-- WEBSITE -->
+
+    <div class="viewer">
+
+        <iframe
+            src="https://www.programiz.com/c-programming/online-compiler/"
+            title="Programiz C Online Compiler">
+        </iframe>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const panel =
+    document.getElementById("compilerPanel");
+
+const overlay =
+    document.getElementById("overlay");
+
+
+/* =========================
+   OPEN
+========================= */
+
+function openCompiler() {
+
+    panel.classList.add("active");
+
+    overlay.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+/* =========================
+   CLOSE
+========================= */
+
+function closeCompiler() {
+
+    panel.classList.remove("active");
+
+    overlay.classList.remove("active");
+
+    document.body.style.overflow = "";
+}
+
+
+/* =========================
+   ESC CLOSE
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closeCompiler();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>

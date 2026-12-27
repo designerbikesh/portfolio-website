@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Plus 2 Guru | Programming</title>
+
+<link rel="icon" type="image/png" href="favicon.png.png">
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #050b16;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   PROGRAMMING BACKGROUND
+===================================================== */
+
+.programming-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -5;
+
+    background:
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(0, 140, 255, .18),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(130, 60, 255, .18),
+            transparent 30%
+        ),
+        #050b16;
+}
+
+.programming-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 45px 45px;
+}
+
+.programming-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle,
+            transparent 10%,
+            rgba(3,8,18,.25) 50%,
+            rgba(3,8,18,.85) 100%
+        );
+}
+
+.code-symbol {
+    position: absolute;
+
+    color: rgba(0, 200, 255, .25);
+
+    font-family: Consolas, monospace;
+    font-size: 16px;
+    font-weight: bold;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    text-shadow:
+        0 0 8px rgba(0,200,255,.5);
+
+    animation: codeFloat linear infinite;
+}
+
+@keyframes codeFloat {
+
+    0% {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-150px);
+        opacity: 0;
+    }
+}
+
+.bg-particle {
+    position: absolute;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: #00c8ff;
+
+    box-shadow:
+        0 0 8px #00c8ff,
+        0 0 20px rgba(0,200,255,.7);
+
+    animation: particleMove linear infinite;
+}
+
+@keyframes particleMove {
+
+    from {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    80% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(-20vh);
+        opacity: 0;
+    }
+}
+
+.binary {
+    position: absolute;
+
+    color: rgba(0,255,170,.12);
+
+    font-family: monospace;
+    font-size: 12px;
+
+    animation: binaryMove linear infinite;
+}
+
+@keyframes binaryMove {
+
+    from {
+        transform: translateY(100vh);
+    }
+
+    to {
+        transform: translateY(-120vh);
+    }
+}
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+.navbar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: min(1200px, 92%);
+
+    padding: 12px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(10,18,35,.72);
+
+    border: 1px solid rgba(255,255,255,.1);
+
+    border-radius: 18px;
+
+    backdrop-filter: blur(18px);
+
+    z-index: 1000;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,.25);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.logo img {
+    width: 38px;
+    height: 38px;
+
+    object-fit: contain;
+
+    border-radius: 10px;
+}
+
+.logo span {
+    color: #00c8ff;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #dce8f5;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #00c8ff;
+}
+
+.menu-btn {
+    display: none;
+
+    border: none;
+    background: transparent;
+
+    color: white;
+    font-size: 26px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 130px 20px 80px;
+
+    text-align: center;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+.badge {
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    border: 1px solid rgba(0,200,255,.35);
+
+    border-radius: 50px;
+
+    color: #00c8ff;
+
+    background: rgba(0,200,255,.07);
+
+    font-size: 13px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 8vw, 90px);
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #00c8ff,
+            #9b6cff
+        );
+
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 3vw, 32px);
+
+    color: #dce8f5;
+
+    margin-bottom: 20px;
+}
+
+.hero p {
+    max-width: 650px;
+
+    margin: auto;
+
+    color: #9eafc2;
+
+    line-height: 1.8;
+
+    font-size: 16px;
+}
+
+.hero-buttons {
+    margin-top: 35px;
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 13px 24px;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    transition: .3s;
+
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: #001018;
+
+    background: #00c8ff;
+
+    box-shadow:
+        0 0 25px rgba(0,200,255,.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 35px rgba(0,200,255,.55);
+}
+
+.btn-outline {
+    color: #fff;
+
+    border: 1px solid rgba(255,255,255,.15);
+
+    background: rgba(255,255,255,.05);
+}
+
+.btn-outline:hover {
+    border-color: #00c8ff;
+    color: #00c8ff;
+}
+
+
+/* =====================================================
+   COMMON SECTION
+===================================================== */
+
+section {
+    padding: 90px 20px;
+}
+
+.container {
+    width: min(1150px, 100%);
+    margin: auto;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: #00c8ff;
+
+    font-size: 13px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: clamp(30px, 5vw, 48px);
+
+    margin-top: 10px;
+}
+
+.section-heading p {
+    color: #91a3b8;
+
+    margin-top: 12px;
+}
+
+
+/* =====================================================
+   FEATURES
+===================================================== */
+
+.features {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.card {
+    padding: 28px;
+
+    border-radius: 18px;
+
+    background:
+        rgba(10,18,35,.65);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    backdrop-filter: blur(15px);
+
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+
+    border-color:
+        rgba(0,200,255,.35);
+
+    box-shadow:
+        0 15px 45px rgba(0,0,0,.3);
+}
+
+.card-icon {
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background:
+        rgba(0,200,255,.1);
+
+    color: #00c8ff;
+
+    font-size: 25px;
+
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #91a3b8;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   CODE EDITOR
+===================================================== */
+
+.compiler {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 25px;
+
+    align-items: stretch;
+}
+
+.editor {
+    overflow: hidden;
+
+    border-radius: 18px;
+
+    background: #08101e;
+
+    border:
+        1px solid rgba(255,255,255,.1);
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.3);
+}
+
+.editor-header {
+    height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    background: #0d1727;
+
+    border-bottom:
+        1px solid rgba(255,255,255,.07);
+}
+
+.window-dots {
+    display: flex;
+    gap: 7px;
+}
+
+.window-dots i {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: #526174;
+}
+
+.file-name {
+    color: #8da1b8;
+
+    font-size: 13px;
+}
+
+.copy-btn,
+.run-btn {
+    border: none;
+
+    padding: 7px 12px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-weight: 700;
+}
+
+.copy-btn {
+    color: #fff;
+    background: #1a2940;
+}
+
+.run-btn {
+    color: #001018;
+    background: #00c8ff;
+}
+
+textarea {
+    width: 100%;
+
+    min-height: 360px;
+
+    resize: vertical;
+
+    border: none;
+    outline: none;
+
+    padding: 25px;
+
+    color: #d7e8f7;
+
+    background: #07101c;
+
+    font-family:
+        Consolas,
+        "Courier New",
+        monospace;
+
+    font-size: 14px;
+
+    line-height: 1.7;
+}
+
+.output {
+    min-height: 410px;
+
+    padding: 25px;
+
+    border-radius: 18px;
+
+    background: rgba(8,16,30,.7);
+
+    border:
+        1px solid rgba(255,255,255,.1);
+}
+
+.output h3 {
+    margin-bottom: 20px;
+
+    color: #00c8ff;
+}
+
+.output-box {
+    min-height: 300px;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    background: #030812;
+
+    color: #9effd2;
+
+    font-family: monospace;
+
+    white-space: pre-wrap;
+}
+
+
+/* =====================================================
+   PRACTICE
+===================================================== */
+
+.practice-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 18px;
+}
+
+.practice-card {
+    padding: 25px;
+
+    text-align: center;
+
+    border-radius: 16px;
+
+    background: rgba(10,18,35,.7);
+
+    border:
+        1px solid rgba(255,255,255,.08);
+
+    transition: .3s;
+}
+
+.practice-card:hover {
+    transform: translateY(-5px);
+
+    border-color: #00c8ff;
+}
+
+.practice-card .symbol {
+    font-family: monospace;
+
+    font-size: 35px;
+
+    color: #00c8ff;
+
+    margin-bottom: 15px;
+}
+
+.practice-card h3 {
+    margin-bottom: 8px;
+}
+
+.practice-card p {
+    color: #91a3b8;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CTA
+===================================================== */
+
+.cta {
+    text-align: center;
+
+    padding: 70px 25px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(0,200,255,.12),
+            rgba(130,70,255,.12)
+        );
+
+    border:
+        1px solid rgba(255,255,255,.1);
+}
+
+.cta h2 {
+    font-size: clamp(30px, 5vw, 50px);
+
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #9eafc2;
+
+    max-width: 600px;
+
+    margin: auto auto 25px;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    padding: 30px 20px;
+
+    border-top:
+        1px solid rgba(255,255,255,.08);
+
+    text-align: center;
+
+    color: #718398;
+}
+
+footer strong {
+    color: #00c8ff;
+}
+
+
+/* =====================================================
+   SCROLL TOP
+===================================================== */
+
+.scroll-top {
+    position: fixed;
+
+    right: 20px;
+    bottom: 20px;
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    color: #001018;
+
+    background: #00c8ff;
+
+    cursor: pointer;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: .3s;
+
+    z-index: 500;
+}
+
+.scroll-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .features {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .practice-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+    .compiler {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        position: absolute;
+
+        top: 65px;
+        left: 0;
+        right: 0;
+
+        display: none;
+
+        flex-direction: column;
+
+        padding: 20px;
+
+        border-radius: 15px;
+
+        background: rgba(7,15,28,.96);
+
+        border:
+            1px solid rgba(255,255,255,.1);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .navbar {
+        top: 10px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .practice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 70px 15px;
+    }
+
+    .hero {
+        padding-top: 120px;
+    }
+
+    .hero h1 {
+        font-size: 50px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .code-symbol {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+
+
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<!-- Mobile navbar safe-area, status-bar contrast, and footer cleanup -->
+<style id="mobile-safe-area-fix">
+@media (max-width: 768px) {
+  .navbar { top:0 !important; padding-top:env(safe-area-inset-top,0px) !important; min-height:calc(64px + env(safe-area-inset-top,0px)) !important; height:auto !important; box-sizing:border-box !important; z-index:10000 !important; background:#fff !important; }
+  .navbar .nav-container { height:64px !important; min-height:64px !important; padding-top:0 !important; padding-bottom:0 !important; box-sizing:border-box !important; }
+  .navbar .logo, .navbar .mobile-menu-btn, .navbar .mobile-menu-btn i { color:#172033 !important; }
+  .progress-bar { top:env(safe-area-inset-top,0px) !important; }
+  .bottom-banner, .notice-banner, .notice-marquee, .notice-bar, .notice-slider, .notice-container { display:none !important; visibility:hidden !important; }
+  footer { padding:30px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important; }
+  .footer-content { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; margin-bottom:24px !important; }
+  .footer-brand { align-items:center !important; text-align:left !important; max-width:100% !important; }
+  .footer-brand img { flex:0 0 46px; width:46px !important; height:46px !important; }
+  .footer-links { min-width:0 !important; }
+  .footer-links h4 { margin-bottom:8px !important; }
+  .footer-links ul { margin:0 !important; padding:0 !important; }
+  .footer-bottom { padding-top:16px !important; font-size:12px !important; line-height:1.7 !important; overflow-wrap:anywhere !important; }
+}
+</style>
+<script id="mobile-footer-cleanup">
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    document.querySelectorAll('footer .footer-links').forEach(function (section) {
+      var heading = section.querySelector('h4');
+      var label = heading ? heading.textContent.trim().toLowerCase() : '';
+      if (label === 'quick links' || label === 'resources') section.style.setProperty('display','none','important');
+    });
+  }
+});
+</script>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     PROGRAMMING BACKGROUND
+===================================================== -->
+
+<div class="programming-bg" id="programmingBg"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <img
+            src="logo.png.png"
+            alt="Plus 2 Guru Logo"
+        >
+
+        <div>
+            Plus <span>2 Guru</span>
+        </div>
+
+    </div>
+
+
+    <ul class="nav-links" id="navLinks">
+
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#features">Features</a>
+        </li>
+
+        <li>
+            <a href="#compiler">Compiler</a>
+        </li>
+
+        <li>
+            <a href="#practice">Practice</a>
+        </li>
+
+        <li>
+            <a href="#contact">Contact</a>
+        </li>
+
+    </ul>
+
+
+    <button
+        class="menu-btn"
+        id="menuBtn"
+        aria-label="Open Menu"
+    >
+        ☰
+    </button>
+
+</nav>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            &lt;/&gt; Learn • Practice • Code
+        </div>
+
+
+        <h1>
+            Programming
+        </h1>
+
+
+        <h2>
+            Learn Coding. Build Skills. Crack Exams.
+        </h2>
+
+
+        <p>
+            Welcome to Plus 2 Guru — a modern learning platform
+            designed for students who want to learn programming,
+            practice C programming and improve their coding skills.
+        </p>
+
+
+        <div class="hero-buttons">
+
+            <a
+                href="#compiler"
+                class="btn btn-primary"
+            >
+                ▶ Start Coding
+            </a>
+
+
+            <a
+                href="#practice"
+                class="btn btn-outline"
+            >
+                Explore Practice
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section id="features">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Why Plus 2 Guru</span>
+
+            <h2>
+                Learn Programming Easily
+            </h2>
+
+            <p>
+                Everything you need for your programming practice.
+            </p>
+
+        </div>
+
+
+        <div class="features">
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    &lt;/&gt;
+                </div>
+
+                <h3>
+                    C Programming
+                </h3>
+
+                <p>
+                    Learn C programming concepts with simple
+                    examples and practical programs.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    ⚡
+                </div>
+
+                <h3>
+                    Online Practice
+                </h3>
+
+                <p>
+                    Practice programming problems and improve
+                    your logical thinking skills.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    📚
+                </div>
+
+                <h3>
+                    Exam Preparation
+                </h3>
+
+                <p>
+                    Prepare for +2 examinations with important
+                    questions and model problems.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    💻
+                </div>
+
+                <h3>
+                    Coding Examples
+                </h3>
+
+                <p>
+                    Understand programming through short,
+                    beginner-friendly examples.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🧠
+                </div>
+
+                <h3>
+                    Logic Building
+                </h3>
+
+                <p>
+                    Improve your problem-solving and algorithmic
+                    thinking abilities.
+                </p>
+
+            </div>
+
+
+            <div class="card">
+
+                <div class="card-icon">
+                    🚀
+                </div>
+
+                <h3>
+                    Skill Development
+                </h3>
+
+                <p>
+                    Build a strong foundation for your future
+                    programming and technology career.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     COMPILER
+===================================================== -->
+
+<section id="compiler">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Online Compiler</span>
+
+            <h2>
+                Practice C Programming
+            </h2>
+
+            <p>
+                Write your code and test it directly in the browser.
+            </p>
+
+        </div>
+
+
+        <div class="compiler">
+
+
+            <!-- EDITOR -->
+
+            <div class="editor">
+
+                <div class="editor-header">
+
+                    <div class="window-dots">
+
+                        <i></i>
+                        <i></i>
+                        <i></i>
+
+                    </div>
+
+
+                    <div class="file-name">
+                        main.c
+                    </div>
+
+
+                    <button
+                        class="copy-btn"
+                        id="copyBtn"
+                    >
+                        Copy
+                    </button>
+
+                </div>
+
+
+<textarea id="code">#include <stdio.h>
+
+int main() {
+
+    printf("Welcome to Plus 2 Guru!");
+
+    return 0;
+}</textarea>
+
+
+                <div
+                    style="
+                    padding:15px;
+                    background:#07101c;
+                    text-align:right;
+                    "
+                >
+
+                    <button
+                        class="run-btn"
+                        id="runBtn"
+                    >
+                        ▶ Run
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- OUTPUT -->
+
+            <div class="output">
+
+                <h3>
+                    Terminal Output
+                </h3>
+
+
+                <div
+                    class="output-box"
+                    id="output"
+                >
+                    Click "Run" to execute your program.
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PRACTICE
+===================================================== -->
+
+<section id="practice">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span>Practice Zone</span>
+
+            <h2>
+                Programming Topics
+            </h2>
+
+            <p>
+                Select a topic and start improving your skills.
+            </p>
+
+        </div>
+
+
+        <div class="practice-grid">
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    #include
+                </div>
+
+                <h3>
+                    C Basics
+                </h3>
+
+                <p>
+                    Variables, data types and operators.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    if()
+                </div>
+
+                <h3>
+                    Conditions
+                </h3>
+
+                <p>
+                    Learn decision-making statements.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    for()
+                </div>
+
+                <h3>
+                    Loops
+                </h3>
+
+                <p>
+                    Practice loops and repetition.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    [ ]
+                </div>
+
+                <h3>
+                    Arrays
+                </h3>
+
+                <p>
+                    Learn one-dimensional and multidimensional arrays.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    *
+                </div>
+
+                <h3>
+                    Pointers
+                </h3>
+
+                <p>
+                    Understand memory addresses and pointers.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    {}
+                </div>
+
+                <h3>
+                    Functions
+                </h3>
+
+                <p>
+                    Create reusable programming functions.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    &struc;
+                </div>
+
+                <h3>
+                    Structure
+                </h3>
+
+                <p>
+                    Store different types of data together.
+                </p>
+
+            </div>
+
+
+            <div class="practice-card">
+
+                <div class="symbol">
+                    FILE
+                </div>
+
+                <h3>
+                    File Handling
+                </h3>
+
+                <p>
+                    Learn reading and writing files in C.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CTA
+===================================================== -->
+
+<section id="contact">
+
+    <div class="container">
+
+        <div class="cta">
+
+            <h2>
+                Ready to Start Coding?
+            </h2>
+
+            <p>
+                Practice programming every day and build
+                the skills you need for your future.
+            </p>
+
+
+            <a
+                href="#compiler"
+                class="btn btn-primary"
+            >
+                Start Programming →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <p>
+        © 2026
+        <strong>Plus 2 Guru</strong>.
+        All Rights Reserved.
+    </p>
+
+    <p style="margin-top:8px;">
+        Learn • Practice • Succeed
+    </p>
+
+</footer>
+
+
+
+<!-- SCROLL TOP -->
+
+<div
+    class="scroll-top"
+    id="scrollTop"
+>
+    ↑
+</div>
+
+
+
+<script>
+
+/* =====================================================
+   PROGRAMMING BACKGROUND
+===================================================== */
+
+const background =
+    document.getElementById("programmingBg");
+
+
+const codeList = [
+
+    "#include <stdio.h>",
+
+    "int main() { }",
+
+    "printf();",
+
+    "return 0;",
+
+    "scanf();",
+
+    "if(condition)",
+
+    "else { }",
+
+    "for(i=0;i<10;i++)",
+
+    "while(true)",
+
+    "function() { }",
+
+    "console.log();",
+
+    "const app = {}",
+
+    "{ }",
+
+    "[ ]",
+
+    "< / >",
+
+    "010101",
+
+    "C Programming",
+
+    "HTML",
+
+    "CSS",
+
+    "JavaScript",
+
+    "Compiler",
+
+    "Algorithm",
+
+    "Developer",
+
+    "Code"
+
+];
+
+
+function createCode() {
+
+    const code =
+        document.createElement("div");
+
+    code.className = "code-symbol";
+
+    code.textContent =
+        codeList[
+            Math.floor(
+                Math.random() * codeList.length
+            )
+        ];
+
+    code.style.left =
+        Math.random() * 100 + "%";
+
+    code.style.animationDuration =
+        12 + Math.random() * 18 + "s";
+
+    code.style.fontSize =
+        12 + Math.random() * 12 + "px";
+
+    background.appendChild(code);
+
+    setTimeout(() => {
+
+        code.remove();
+
+    }, 30000);
+
+}
+
+
+function createParticle() {
+
+    const particle =
+        document.createElement("div");
+
+    particle.className =
+        "bg-particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        6 + Math.random() * 10 + "s";
+
+    background.appendChild(particle);
+
+    setTimeout(() => {
+
+        particle.remove();
+
+    }, 20000);
+
+}
+
+
+function createBinary() {
+
+    const binary =
+        document.createElement("div");
+
+    binary.className =
+        "binary";
+
+    binary.textContent =
+        Array.from(
+            { length: 25 },
+            () =>
+                Math.random() > .5
+                    ? "1"
+                    : "0"
+        ).join("\n");
+
+    binary.style.left =
+        Math.random() * 100 + "%";
+
+    binary.style.animationDuration =
+        15 + Math.random() * 20 + "s";
+
+    background.appendChild(binary);
+
+    setTimeout(() => {
+
+        binary.remove();
+
+    }, 40000);
+
+}
+
+
+/* Initial background */
+
+for (let i = 0; i < 25; i++) {
+    createCode();
+}
+
+for (let i = 0; i < 35; i++) {
+    createParticle();
+}
+
+for (let i = 0; i < 12; i++) {
+    createBinary();
+}
+
+
+/* Continuous */
+
+setInterval(createCode, 1200);
+
+setInterval(createParticle, 500);
+
+setInterval(createBinary, 2500);
+
+
+
+/* =====================================================
+   MOBILE MENU
+===================================================== */
+
+const menuBtn =
+    document.getElementById("menuBtn");
+
+const navLinks =
+    document.getElementById("navLinks");
+
+
+menuBtn.addEventListener(
+    "click",
+    () => {
+
+        navLinks.classList.toggle("active");
+
+    }
+);
+
+
+document.querySelectorAll(
+    ".nav-links a"
+).forEach(link => {
+
+    link.addEventListener(
+        "click",
+        () => {
+
+            navLinks.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+});
+
+
+
+/* =====================================================
+   COPY CODE
+===================================================== */
+
+const copyBtn =
+    document.getElementById("copyBtn");
+
+const code =
+    document.getElementById("code");
+
+
+copyBtn.addEventListener(
+    "click",
+    async () => {
+
+        await navigator.clipboard.writeText(
+            code.value
+        );
+
+        copyBtn.textContent =
+            "Copied ✓";
+
+        setTimeout(() => {
+
+            copyBtn.textContent =
+                "Copy";
+
+        }, 1500);
+
+    }
+);
+
+
+
+/* =====================================================
+   RUN BUTTON
+===================================================== */
+
+const runBtn =
+    document.getElementById("runBtn");
+
+const output =
+    document.getElementById("output");
+
+
+runBtn.addEventListener(
+    "click",
+    () => {
+
+        runBtn.textContent =
+            "Running...";
+
+        output.textContent =
+            "Compiling your C program...\n";
+
+        setTimeout(() => {
+
+            const source =
+                code.value;
+
+            const printfMatch =
+                source.match(
+                    /printf\s*\(\s*"([\s\S]*?)"\s*\)/
+                );
+
+            if (printfMatch) {
+
+                output.textContent =
+                    printfMatch[1]
+                    .replace(/\\n/g, "\n");
+
+            } else {
+
+                output.textContent =
+                    "Program executed successfully.";
+
+            }
+
+            runBtn.textContent =
+                "▶ Run";
+
+        }, 700);
+
+    }
+);
+
+
+
+/* =====================================================
+   SCROLL TOP
+===================================================== */
+
+const scrollTop =
+    document.getElementById("scrollTop");
+
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        if (window.scrollY > 500) {
+
+            scrollTop.classList.add("show");
+
+        } else {
+
+            scrollTop.classList.remove("show");
+
+        }
+
+    }
+);
+
+
+scrollTop.addEventListener(
+    "click",
+    () => {
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+);
+
+
+  /* ================================
+           WEBSITE RIGHT-CLICK PROTECTION
+           ================================ */
+
+        // Disable the browser's webpage right-click context menu.
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+            return false;
+        });
+
+        // Disable common browser/dev-tool shortcuts on the webpage.
+        document.addEventListener('keydown', function (event) {
+            const key = event.key.toLowerCase();
+
+            // F12
+            if (event.key === 'F12') {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + Shift + I / J / C
+            if (event.ctrlKey && event.shiftKey && ['i', 'j', 'c'].includes(key)) {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + U (View Source)
+            if (event.ctrlKey && key === 'u') {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + S (Save Page)
+            if (event.ctrlKey && key === 's') {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + P (Print)
+            if (event.ctrlKey && key === 'p') {
+                event.preventDefault();
+                return false;
+            }
+        });
+
+        // Disable text selection and dragging where possible.
+        document.addEventListener('dragstart', function (event) {
+            event.preventDefault();
+        });
+
+        // Disable selecting page text with the mouse.
+        document.addEventListener('selectstart', function (event) {
+            event.preventDefault();
+        });
+
+
+</script>
+
+</body>
+</html>

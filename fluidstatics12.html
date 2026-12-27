@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title> Plus 2 Guru</title>
 <!-- Favicon -->
 <link rel="icon" type="image/png" href="favicon.png.png">
@@ -418,6 +418,39 @@
         .paper-header h2 { font-size: 20px; }
     }
 </style>
+
+
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light">
+<!-- Mobile navbar safe-area, status-bar contrast, and footer cleanup -->
+<style id="mobile-safe-area-fix">
+@media (max-width: 768px) {
+  .navbar { top:0 !important; padding-top:env(safe-area-inset-top,0px) !important; min-height:calc(64px + env(safe-area-inset-top,0px)) !important; height:auto !important; box-sizing:border-box !important; z-index:10000 !important; background:#fff !important; }
+  .navbar .nav-container { height:64px !important; min-height:64px !important; padding-top:0 !important; padding-bottom:0 !important; box-sizing:border-box !important; }
+  .navbar .logo, .navbar .mobile-menu-btn, .navbar .mobile-menu-btn i { color:#172033 !important; }
+  .progress-bar { top:env(safe-area-inset-top,0px) !important; }
+  .bottom-banner, .notice-banner, .notice-marquee, .notice-bar, .notice-slider, .notice-container { display:none !important; visibility:hidden !important; }
+  footer { padding:30px 16px calc(20px + env(safe-area-inset-bottom,0px)) !important; }
+  .footer-content { grid-template-columns:minmax(0,1fr) !important; gap:22px !important; margin-bottom:24px !important; }
+  .footer-brand { align-items:center !important; text-align:left !important; max-width:100% !important; }
+  .footer-brand img { flex:0 0 46px; width:46px !important; height:46px !important; }
+  .footer-links { min-width:0 !important; }
+  .footer-links h4 { margin-bottom:8px !important; }
+  .footer-links ul { margin:0 !important; padding:0 !important; }
+  .footer-bottom { padding-top:16px !important; font-size:12px !important; line-height:1.7 !important; overflow-wrap:anywhere !important; }
+}
+</style>
+<script id="mobile-footer-cleanup">
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia('(max-width: 768px)').matches) {
+    document.querySelectorAll('footer .footer-links').forEach(function (section) {
+      var heading = section.querySelector('h4');
+      var label = heading ? heading.textContent.trim().toLowerCase() : '';
+      if (label === 'quick links' || label === 'resources') section.style.setProperty('display','none','important');
+    });
+  }
+});
+</script>
 </head>
 <body>
 
@@ -596,6 +629,66 @@
         document.querySelector('.pdf-container iframe').addEventListener('error', function() {
             document.getElementById('pdfFallback').style.display = 'block';
         });
+
+
+
+
+
+          /* ================================
+           WEBSITE RIGHT-CLICK PROTECTION
+           ================================ */
+
+        // Disable the browser's webpage right-click context menu.
+        document.addEventListener('contextmenu', function (event) {
+            event.preventDefault();
+            return false;
+        });
+
+        // Disable common browser/dev-tool shortcuts on the webpage.
+        document.addEventListener('keydown', function (event) {
+            const key = event.key.toLowerCase();
+
+            // F12
+            if (event.key === 'F12') {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + Shift + I / J / C
+            if (event.ctrlKey && event.shiftKey && ['i', 'j', 'c'].includes(key)) {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + U (View Source)
+            if (event.ctrlKey && key === 'u') {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + S (Save Page)
+            if (event.ctrlKey && key === 's') {
+                event.preventDefault();
+                return false;
+            }
+
+            // Ctrl + P (Print)
+            if (event.ctrlKey && key === 'p') {
+                event.preventDefault();
+                return false;
+            }
+        });
+
+        // Disable text selection and dragging where possible.
+        document.addEventListener('dragstart', function (event) {
+            event.preventDefault();
+        });
+
+        // Disable selecting page text with the mouse.
+        document.addEventListener('selectstart', function (event) {
+            event.preventDefault();
+        });
+
     </script>
 </body>
 </html>
