@@ -1,54 +1,83 @@
-/* Plus 2 Guru — safe-area support only.
-   Keeps device system bars clear without covering the desktop navbar
-   or changing hero sections, page layout, colours, or typography. */
-
+/*
+ * Plus 2 Guru — independent safe-area layer
+ * Does not add padding/margin to hero sections or page content.
+ * Desktop safe-area inset is normally 0px, so it will not cover the navbar.
+ */
 :root {
   --app-safe-top: env(safe-area-inset-top, 0px);
+  --app-safe-right: env(safe-area-inset-right, 0px);
   --app-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --app-safe-left: env(safe-area-inset-left, 0px);
 }
 
 html {
   min-height: 100%;
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(70px + var(--app-safe-top));
+  scroll-padding-top: var(--app-nav-height, 0px);
   scroll-padding-bottom: var(--app-safe-bottom);
 }
 
 body {
   min-height: 100%;
-  padding-bottom: var(--app-safe-bottom);
-  background-color: var(--bg, #ffffff);
+  padding-left: var(--app-safe-left);
+  padding-right: var(--app-safe-right);
 }
 
-/* Fixed top navigation: use only the real device inset.
-   No opaque overlay is added, so desktop navbar content stays visible. */
+/* The safe-area layer occupies only the physical device inset.
+   It is not a fixed 28px banner and cannot cover the desktop navbar. */
+#app-safe-area-top,
+#app-safe-area-bottom {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background: var(--bg, #ffffff);
+}
+
+#app-safe-area-top {
+  top: 0;
+  height: var(--app-safe-top);
+}
+
+#app-safe-area-bottom {
+  bottom: 0;
+  height: var(--app-safe-bottom);
+}
+
+/* Keep fixed navigation below the device status-bar inset.
+   No hero/content padding is added here. */
 .navbar,
 #navbar,
-header.site-header,
 .site-header,
+header.site-header,
 .top-navbar,
 .main-navbar {
   top: var(--app-safe-top);
 }
 
-/* Fixed bottom navigation / action bars */
+/* Bottom-fixed controls stay above the device gesture/navigation area. */
 .bottom-nav,
 .bottom-navigation,
 .bottom-navbar,
 .mobile-bottom-nav,
 nav[aria-label="Bottom navigation"] {
   bottom: var(--app-safe-bottom);
-  padding-bottom: var(--app-safe-bottom);
 }
 
-/* Mobile menu starts below the device status bar. */
-.mobile-nav,
-.mobile-menu-overlay {
-  top: var(--app-safe-top);
-  height: calc(100% - var(--app-safe-top));
-}
-
-/* Keep anchor targets clear of fixed navigation when navigating by hash. */
+/* Prevent anchor navigation from placing a target underneath a fixed navbar. */
 [id] {
-  scroll-margin-top: calc(70px + var(--app-safe-top));
+  scroll-margin-top: calc(var(--app-nav-height, 0px) + 8px);
+}
+
+/* The existing 80px logo inside a 70px nav row was being clipped on desktop.
+   Give the navbar row enough room without changing the hero or page content. */
+@media (min-width: 769px) {
+  .navbar .nav-container,
+  #navbar .nav-container,
+  .site-header .nav-container,
+  header.site-header .nav-container {
+    min-height: 80px;
+    height: auto;
+  }
 }
