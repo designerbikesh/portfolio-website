@@ -1,66 +1,54 @@
-/* Plus 2 Guru: device safe-area protection
-   Keeps fixed navigation clear of Android/iOS system bars without changing the visual theme. */
+/* Plus 2 Guru — safe-area support only.
+   Keeps device system bars clear without covering the desktop navbar
+   or changing hero sections, page layout, colours, or typography. */
+
 :root {
   --app-safe-top: env(safe-area-inset-top, 0px);
   --app-safe-bottom: env(safe-area-inset-bottom, 0px);
 }
+
 html {
   min-height: 100%;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(70px + var(--app-safe-top));
+  scroll-padding-bottom: var(--app-safe-bottom);
 }
+
 body {
   min-height: 100%;
-  padding-bottom: max(0px, var(--app-safe-bottom));
+  padding-bottom: var(--app-safe-bottom);
+  background-color: var(--bg, #ffffff);
 }
-/* Fixed top navigation and progress indicators */
+
+/* Fixed top navigation: use only the real device inset.
+   No opaque overlay is added, so desktop navbar content stays visible. */
 .navbar,
+#navbar,
 header.site-header,
 .site-header,
 .top-navbar,
 .main-navbar {
-  top: var(--app-safe-top) !important;
+  top: var(--app-safe-top);
 }
-.progress-bar {
-  top: var(--app-safe-top) !important;
-}
+
 /* Fixed bottom navigation / action bars */
 .bottom-nav,
 .bottom-navigation,
 .bottom-navbar,
 .mobile-bottom-nav,
 nav[aria-label="Bottom navigation"] {
-  bottom: var(--app-safe-bottom) !important;
-  padding-bottom: max(0px, var(--app-safe-bottom));
+  bottom: var(--app-safe-bottom);
+  padding-bottom: var(--app-safe-bottom);
 }
-/* Keep page content scrollable above fixed bottom controls */
-@supports (padding: max(0px)) {
-  body {
-    padding-bottom: max(var(--app-safe-bottom), 0px);
-  }
-}
-/* Prevent mobile menu overlays from starting underneath the status bar */
+
+/* Mobile menu starts below the device status bar. */
 .mobile-nav,
 .mobile-menu-overlay {
   top: var(--app-safe-top);
   height: calc(100% - var(--app-safe-top));
 }
 
-
-/* Fixed opaque guard: keeps scrolling content out of the system-bar area.
-   The 28px fallback is for Android WebViews that report a zero safe-area inset. */
-html::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: max(var(--app-safe-top), 28px);
-  background: var(--bg, #ffffff);
-  z-index: 2147483647;
-  pointer-events: none;
-}
-
-/* Keep the document background solid during overscroll. */
-html, body {
-  background-color: var(--bg, #ffffff);
+/* Keep anchor targets clear of fixed navigation when navigating by hash. */
+[id] {
+  scroll-margin-top: calc(70px + var(--app-safe-top));
 }
