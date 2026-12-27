@@ -46,26 +46,21 @@ nav[aria-label="Bottom navigation"] {
 }
 
 
-/* Keep scrolling page content from appearing behind the Android status bar.
-   The fixed cover occupies only the top safe-area inset and does not scroll. */
-body::before {
+/* Fixed opaque guard: keeps scrolling content out of the system-bar area.
+   The 28px fallback is for Android WebViews that report a zero safe-area inset. */
+html::before {
   content: "";
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: var(--app-safe-top);
-  background: #ffffff;
-  z-index: 10002;
+  height: max(var(--app-safe-top), 28px);
+  background: var(--bg, #ffffff);
+  z-index: 2147483647;
   pointer-events: none;
 }
 
-/* The navbar starts below the covered status-bar region. */
-.navbar {
-  top: var(--app-safe-top) !important;
-}
-
-/* Ensure the document itself paints a solid background during overscroll. */
+/* Keep the document background solid during overscroll. */
 html, body {
   background-color: var(--bg, #ffffff);
 }
