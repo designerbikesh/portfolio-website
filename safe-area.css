@@ -1,30 +1,9 @@
 /*
- * Plus 2 Guru — independent safe-area layer
- * Does not add padding/margin to hero sections or page content.
- * Desktop safe-area inset is normally 0px, so it will not cover the navbar.
+ * Plus 2 Guru — Safe Area ONLY
+ * This stylesheet affects only the two safe-area spacer layers.
+ * It does not style body, navbar, hero, sections, cards, or page content.
  */
-:root {
-  --app-safe-top: env(safe-area-inset-top, 0px);
-  --app-safe-right: env(safe-area-inset-right, 0px);
-  --app-safe-bottom: env(safe-area-inset-bottom, 0px);
-  --app-safe-left: env(safe-area-inset-left, 0px);
-}
 
-html {
-  min-height: 100%;
-  -webkit-text-size-adjust: 100%;
-  scroll-padding-top: var(--app-nav-height, 0px);
-  scroll-padding-bottom: var(--app-safe-bottom);
-}
-
-body {
-  min-height: 100%;
-  padding-left: var(--app-safe-left);
-  padding-right: var(--app-safe-right);
-}
-
-/* The safe-area layer occupies only the physical device inset.
-   It is not a fixed 28px banner and cannot cover the desktop navbar. */
 #app-safe-area-top,
 #app-safe-area-bottom {
   position: fixed;
@@ -32,52 +11,15 @@ body {
   right: 0;
   z-index: 2147483000;
   pointer-events: none;
-  background: var(--bg, #e30606);
+  background: var(--bg, #ffffff);
 }
 
 #app-safe-area-top {
   top: 0;
-  height: var(--app-safe-top);
+  height: env(safe-area-inset-top, 0px);
 }
 
 #app-safe-area-bottom {
   bottom: 0;
-  height: var(--app-safe-bottom);
-}
-
-/* Keep fixed navigation below the device status-bar inset.
-   No hero/content padding is added here. */
-.navbar,
-#navbar,
-.site-header,
-header.site-header,
-.top-navbar,
-.main-navbar {
-  top: var(--app-safe-top);
-}
-
-/* Bottom-fixed controls stay above the device gesture/navigation area. */
-.bottom-nav,
-.bottom-navigation,
-.bottom-navbar,
-.mobile-bottom-nav,
-nav[aria-label="Bottom navigation"] {
-  bottom: var(--app-safe-bottom);
-}
-
-/* Prevent anchor navigation from placing a target underneath a fixed navbar. */
-[id] {
-  scroll-margin-top: calc(var(--app-nav-height, 0px) + 8px);
-}
-
-/* The existing 80px logo inside a 70px nav row was being clipped on desktop.
-   Give the navbar row enough room without changing the hero or page content. */
-@media (min-width: 769px) {
-  .navbar .nav-container,
-  #navbar .nav-container,
-  .site-header .nav-container,
-  header.site-header .nav-container {
-    min-height: 80px;
-    height: auto;
-  }
+  height: env(safe-area-inset-bottom, 0px);
 }
