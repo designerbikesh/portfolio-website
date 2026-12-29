@@ -1,0 +1,6 @@
+# Allow all AI crawlers and search engines
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://www.bikeshyadav11.com.np/sitemap.xml
